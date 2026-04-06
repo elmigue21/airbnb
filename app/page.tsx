@@ -9,6 +9,9 @@ import {
   flexRender,
   SortingState,
 } from "@tanstack/react-table";
+import { Card, CardContent,CardDescription,CardHeader,CardTitle,CardFooter} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 type Property = {
   name: string;
@@ -67,24 +70,24 @@ export default function AirbnbCardsTable() {
     <div className="p-6 space-y-6">
       {/* Input */}
       <div className="flex gap-2">
-        <input
+        <Input
           placeholder="Property Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="border p-2 rounded"
+          className="border p-2 rounded placeholder:text-stone-200"
         />
-        <input
+        <Input
           placeholder="Price"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
-          className="border p-2 rounded"
+          className="border p-2 rounded placeholder:text-stone-200"
         />
-        <button
+        <Button
           onClick={addProperty}
           className="bg-blue-500 text-white px-4 rounded"
         >
           Add
-        </button>
+        </Button>
       </div>
 
       {/* Sort Controls */}
@@ -96,7 +99,7 @@ export default function AirbnbCardsTable() {
               onClick={header.column.getToggleSortingHandler()}
               className="border px-3 py-1 rounded"
             >
-              {flexRender(header.column.columnDef.header, header.getContext())}
+              {"Sort by " + flexRender(header.column.columnDef.header, header.getContext())}
             </button>
           ))
         )}
@@ -108,13 +111,18 @@ export default function AirbnbCardsTable() {
           const property = row.original;
 
           return (
-            <div
+            <Card
               key={row.id}
-              className="border rounded-xl p-4 shadow hover:shadow-lg transition"
+              // className="border rounded-xl p-4 shadow hover:shadow-lg transition"
+              className="hover:scale-105 border-2 border-gray-300"
             >
-              <h2 className="text-lg font-semibold">{property.name}</h2>
-              <p className="text-gray-600">₱{property.price} / night</p>
-            </div>
+              <CardHeader>
+                <CardTitle>{property.name}</CardTitle>
+              </CardHeader>
+              <CardContent className="w-full min-h-[200px] bg-slate-500">
+              </CardContent>
+              <CardFooter>₱{property.price} / night</CardFooter>
+            </Card>
           );
         })}
       </div>
